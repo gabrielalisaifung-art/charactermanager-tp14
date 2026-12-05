@@ -1,125 +1,155 @@
+# Character Manager v0.8 — TP19
 
-## TP14 — Implementasi Validasi Form Karakter
+Mata Kuliah: Java Visual (SIH-6406)  
+Program Studi: Sistem Informasi  
+Tahun Akademik: 2026/2027  
+Nama: Tan Lisaifung Gambriela  
+NIM: [253303621288]  
+Kelas: [3 pagi B]  
+Dosen: Dr. Evta Indra
 
-### A. Dokumentasi Screenshot
+## Deskripsi
 
-Berikut adalah dokumentasi hasil pengujian validasi pada Character Manager.
+Character Manager v0.8 merupakan pengembangan aplikasi JavaFX dari Sprint #7/v0.7.
+Aplikasi menerapkan pemisahan View (FXML), Controller (event dan koordinasi UI),
+dan Model (aturan serta pengelolaan data karakter).
 
-**1. Pengujian Nama Kosong**
+## Teknologi
 
-Ketika pengguna menekan tombol Simpan tanpa mengisi nama karakter, sistem menampilkan pesan kesalahan "Nama wajib diisi".
+- Java 17
+- JavaFX 21.0.2
+- Maven
+- FXML
 
-![alt text](<Screenshot 2026-11-18 182425.png>)
+## Struktur folder
 
-**2. Pengujian Nama Duplikat**
+```text
+src/main/
+├── java/com/unpri/charactermanager/
+│   ├── CharacterManagerApp.java
+│   ├── model/
+│   │   ├── Character.java
+│   │   ├── CharacterType.java
+│   │   └── CharacterManager.java
+│   └── view/
+│       └── CharacterController.java
+└── resources/com/unpri/charactermanager/view/
+    └── CharacterView.fxml
+```
 
-Ketika pengguna memasukkan nama karakter yang sudah terdaftar, sistem menolak penyimpanan dan menampilkan pesan "Nama sudah dipakai".
+## Fitur TP19
 
-![alt text](<Screenshot 2026-11-18 182458.png>)
+1. Counter nama memperlihatkan jumlah karakter `/20` melalui `textProperty()` listener.
+2. Tombol Simpan nonaktif saat nama kosong atau lebih dari 20 karakter.
+3. Pesan sebelumnya dibersihkan saat pengguna mengetik.
+4. Enter pada kolom nama dan tombol Simpan menjalankan `handleSave()`.
+5. Escape pada kolom nama mengosongkan form melalui `resetForm()`.
+6. Kartu memiliki hover, pilihan, dan status detail.
+7. Hover tidak mengubah warna kartu yang sedang terpilih.
+8. Filter role memanggil `CharacterManager.findByType()`.
+9. Header menampilkan jumlah hasil filter dari total karakter.
+10. Klik ganda kartu menyalin nama ke kolom nama dan memindahkan fokus.
+11. Tombol Hapus hanya aktif jika ada kartu terpilih dan meminta Model menjalankan `removeCharacter(String)`.
+12. Fitur mini-challenge tambahan: **batas nama langsung pada counter**. Saat panjang nama melewati 20 karakter, tombol Simpan dinonaktifkan; validasi tetap diperiksa lagi saat penyimpanan.
 
-**3. Pengujian Berhasil Menambahkan Karakter**
+## Peta handler
 
-Ketika pengguna memasukkan nama, memilih role, dan menentukan level yang valid, sistem berhasil menyimpan karakter dan menampilkan kartu karakter baru pada daftar.
+| Event | Node | Cara mendaftar | Method |
+|---|---|---|---|
+| ActionEvent | saveButton | FXML `onAction` | `handleSave()` |
+| ActionEvent | nameField | FXML `onAction` | `handleSave()` |
+| ActionEvent | Reset Form | FXML `onAction` | `handleReset()` |
+| KeyEvent | nameField | FXML `onKeyPressed` | `handleNameKey(KeyEvent)` |
+| ActionEvent | filterCombo | FXML `onAction` | `handleFilter()` |
+| ActionEvent | deleteButton | FXML `onAction` | `handleDelete()` |
+| MouseEvent entered | kartu VBox | `setOnMouseEntered` | lambda hover |
+| MouseEvent exited | kartu VBox | `setOnMouseExited` | lambda restore style |
+| MouseEvent clicked | kartu VBox | `setOnMouseClicked` | `selectCharacter()` dan aksi klik ganda |
+| Change | nameField.textProperty | `addListener` | listener counter dan validasi UI |
 
-![alt text](<Screenshot 2026-11-18 181409.png>)
+## Tabel pengujian TP19
 
-### B. Tabel Pengujian Validasi
+Isi kolom hasil nyata setelah menjalankan setiap pengujian. Jangan mengubah hasil menjadi “Lulus” sebelum benar-benar dicoba.
 
-| No. | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Keterangan |
-|---|---|---|---|---|
-| 1 | Nama dikosongkan | Muncul pesan "Nama wajib diisi" | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 2 | Nama kurang dari 3 karakter | Muncul pesan validasi panjang nama | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 3 | Nama lebih dari 20 karakter | Muncul pesan validasi panjang nama | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 4 | Nama menggunakan angka atau simbol | Muncul pesan "Nama hanya huruf dan spasi" | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 5 | Nama duplikat | Sistem menolak nama yang sudah digunakan | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 6 | Nama valid | Karakter berhasil ditambahkan | Isi setelah pengujian | Berhasil / Perlu perbaikan |
-| 7 | Level tidak valid | Sistem menolak level yang tidak sesuai | Isi setelah pengujian | Berhasil / Perlu perbaikan |
+| No. | Aksi | Hasil diharapkan | Hasil nyata | Konsep event |
+|---:|---|---|---|---|
+| 1 | Ketik `Ari` | Counter menjadi 3/20 dan Simpan aktif | Belum diuji | ChangeListener |
+| 2 | Hapus seluruh teks nama | Counter 0/20 dan Simpan nonaktif | Belum diuji | ChangeListener |
+| 3 | Ketik nama setelah pesan error tampil | Pesan error dibersihkan | Belum diuji | ChangeListener |
+| 4 | Klik Simpan dengan nama valid | Karakter baru muncul sebagai kartu | Belum diuji | ActionEvent |
+| 5 | Tekan Enter di kolom nama dengan input valid | Proses simpan berjalan | Belum diuji | ActionEvent |
+| 6 | Tekan Escape di kolom nama | Form dikosongkan dan nilai awal dipulihkan | Belum diuji | KeyEvent |
+| 7 | Arahkan pointer ke kartu biasa | Warna hover tampil | Belum diuji | MouseEvent entered |
+| 8 | Pindahkan pointer dari kartu | Warna normal dipulihkan | Belum diuji | MouseEvent exited |
+| 9 | Klik satu kartu | Kartu menjadi terpilih dan status detail tampil | Belum diuji | MouseEvent clicked |
+| 10 | Klik kartu terpilih lalu arahkan pointer | Warna pilihan tidak ditimpa hover | Belum diuji | MouseEvent |
+| 11 | Pilih role MAGE pada filter | Hanya kartu MAGE tampil | Belum diuji | ActionEvent + Model |
+| 12 | Pilih Semua Role | Semua kartu tampil kembali | Belum diuji | ActionEvent |
+| 13 | Klik ganda kartu | Nama disalin ke nameField dan fokus berpindah | Belum diuji | MouseEvent click count |
+| 14 | Pilih kartu lalu klik Hapus | Karakter dihapus melalui Model | Belum diuji | ActionEvent |
+| 15 | Tidak memilih kartu | Tombol Hapus nonaktif | Belum diuji | State UI |
+| 16 | Ketik nama lebih dari 20 karakter | Tombol Simpan nonaktif | Belum diuji | ChangeListener |
+| 17 | Pilih filter ketika daftar kosong | Tidak terjadi NullPointerException | Belum diuji | Guard null |
 
-**Catatan Perbedaan Hasil dan Tindakan Perbaikan:**
+## Regresi v0.7
 
-Apabila hasil pengujian aktual berbeda dari hasil yang diharapkan, dilakukan pemeriksaan pada bagian validasi form dan aturan pada CharacterManager. Perbaikan dilakukan dengan menyesuaikan kondisi validasi, pesan kesalahan, serta proses penyimpanan data. Setelah perbaikan, pengujian dilakukan kembali untuk memastikan sistem berjalan sesuai ketentuan.
+| Area regresi | Pemeriksaan | Status aktual | Catatan/perbaikan |
+|---|---|---|---|
+| Tambah karakter | Data baru masuk dan kartu tampil | Belum diuji | Jalankan kasus 4 |
+| Validasi nama | Kosong, panjang, format, duplikat ditolak | Belum diuji | Validasi tetap ada di Controller dan Model |
+| Batas 20 karakter | Karakter ke-21 ditolak Model | Belum diuji | `addCharacter()` memeriksa kapasitas |
+| Level dan role | Nilai level dan aturan MAGE tetap berlaku | Belum diuji | Constructor Character tetap digunakan |
+| Total dan rata-rata | Label statistik diperbarui | Belum diuji | `refreshList()` |
 
-### C. Kompromi Implementasi Sementara
+## Empat screenshot yang wajib dilampirkan
 
-Pada implementasi TP14 ini, penggunaan ActionListener masih dilakukan secara sederhana untuk menangani kejadian ketika tombol Simpan ditekan. Selain itu, CharacterFormPanel masih memanggil CharacterManager secara langsung untuk menambahkan karakter dan memeriksa nama duplikat. Pendekatan ini dipilih agar proses validasi dan penyimpanan dapat berjalan dengan lebih mudah dipahami pada tahap pembelajaran. Pada pengembangan selanjutnya, mekanisme event handling dan pemisahan tanggung jawab antarlapisan dapat disempurnakan agar struktur program menjadi lebih terorganisasi.
+Simpan hasil screenshot asli dari aplikasi yang berjalan ke folder `screenshots/`.
 
-### D. Dokumentasi Analisis Konseptual
+1. `c:\Users\TUF GAMING\OneDrive\Pictures\Screenshots\Screenshot 2026-12-06 004351.png` — counter nama aktif.
+2. `c:\Users\TUF GAMING\OneDrive\Pictures\Screenshots\Screenshot 2026-12-06 004544.png` — pointer berada di atas kartu.
+3. `c:\Users\TUF GAMING\OneDrive\Pictures\Screenshots\Screenshot 2026-12-06 005854.png` — kartu terpilih dan status detail terlihat.
+4. `c:\aifung\tp19-filter.png.jpeg` — filter role aktif dan header `n dari total`.
 
-Dokumen analisis Bagian D:
+> Screenshot belum disertakan dalam paket ini. Ambil screenshot setelah aplikasi berhasil dijalankan; jangan gunakan gambar ilustrasi sebagai bukti pengujian.
 
-https://1drv.ms/w/c/f7e4b908e7214f1b/IQCT5bzZ4e8lT56wlvkn9QIdAXjcR8wp_zswJrJfqpSrtIg
-=======
-# TP14 – Implementasi Validasi Form Karakter (AP19)
+## Analisis Bagian D — Google Docs
 
-## A. Dokumentasi Screenshot
+Dokumen analisis: **[https://docs.google.com/document/d/11A4NjBLIdXqLVs3JBSz5h9Hv0W5Pv6s3/edit?usp=drivesdk&ouid=115604189359564607117&rtpof=true&sd=true]**
 
-Pada praktikum TP14, dilakukan pengujian validasi form karakter untuk memastikan bahwa data yang dimasukkan pengguna sesuai dengan aturan yang telah ditentukan.
+Nama dokumen: `JavaVisual_TP19_[253303621288]_[Tan Lisaifung Gambriela]`  
+Akses: Anyone with the link — Viewer.
 
-### 1. Pengujian Nama Kosong
+## Menjalankan aplikasi
 
-Ketika pengguna menekan tombol Simpan tanpa mengisi nama karakter, sistem menampilkan pesan kesalahan **"Nama wajib diisi"**. Data tidak disimpan dan fokus dikembalikan ke kolom nama.
+Dari direktori yang berisi `pom.xml`, jalankan:
 
-![alt text](<Screenshot 2026-11-18 182425.png>)
+```bash
+mvn clean javafx:run
+```
 
-### 2. Pengujian Nama Duplikat
+Jika perintah `mvn` belum dikenali pada Windows, gunakan lokasi Maven yang telah terpasang, misalnya:
 
-Ketika pengguna memasukkan nama karakter yang sudah terdaftar, sistem menolak penyimpanan dan menampilkan pesan **"Nama sudah dipakai"**.
+```bash
+"C:\Program Files\apache\apache-maven-3.10.3\bin\mvn.cmd" clean javafx:run
+```
 
-![alt text](<Screenshot 2026-11-18 182458.png>)
+## Catatan arsitektur dan kompromi
 
-### 3. Pengujian Berhasil Menambahkan Karakter
+- **View/FXML** mendefinisikan komponen, `fx:id`, dan deklarasi handler.
+- **Controller** menangani event UI, validasi masukan untuk pengalaman pengguna, dan memperbarui tampilan.
+- **Model** memiliki koleksi karakter dan operasi `findByType`, `removeCharacter`, `addCharacter`, serta perhitungan statistik.
+- Styling kartu masih menggunakan `setStyle()` di Controller. TP22 diharapkan memindahkan aturan tampilan ke CSS.
+- Controller masih memanggil Model secara langsung. Pada tahap database, akses data dapat dipisahkan melalui repository/service agar Controller tidak bergantung langsung pada penyimpanan.
 
-Ketika pengguna memasukkan nama, memilih role, dan menentukan level yang valid, sistem berhasil menyimpan karakter dan menampilkan kartu karakter baru pada daftar.
-![alt text](<Screenshot 2026-11-18 181409.png>)
+## Riwayat commit yang disarankan
 
----
+Lakukan commit terpisah setelah setiap tahap benar-benar selesai dan diuji:
 
-## B. Tabel Pengujian Validasi
-
-Pengujian dilakukan untuk memastikan setiap aturan validasi pada form karakter berjalan dengan baik.
-
-| No. | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Keterangan |
-|---|---|---|---|---|
-| 1 | Nama dikosongkan | Muncul pesan "Nama wajib diisi" | Isi setelah pengujian | Isi setelah pengujian |
-| 2 | Nama kurang dari 3 karakter | Muncul pesan validasi panjang nama | Isi setelah pengujian | Isi setelah pengujian |
-| 3 | Nama lebih dari 20 karakter | Muncul pesan validasi panjang nama | Isi setelah pengujian | Isi setelah pengujian |
-| 4 | Nama menggunakan angka atau simbol | Muncul pesan "Nama hanya huruf dan spasi" | Isi setelah pengujian | Isi setelah pengujian |
-| 5 | Nama duplikat | Sistem menolak nama yang sudah digunakan | Isi setelah pengujian | Isi setelah pengujian |
-| 6 | Nama valid | Karakter berhasil ditambahkan | Isi setelah pengujian | Isi setelah pengujian |
-| 7 | Level tidak valid | Sistem menolak level yang tidak sesuai | Isi setelah pengujian | Isi setelah pengujian |
-| 8 | Nama hanya berisi spasi | Sistem menolak nama setelah proses trim | Isi setelah pengujian | Isi setelah pengujian |
-
-### Catatan Perbedaan Hasil dan Tindakan Perbaikan
-
-Apabila hasil pengujian aktual berbeda dari hasil yang diharapkan, dilakukan pemeriksaan pada bagian validasi form dan aturan pada CharacterManager. Perbaikan dilakukan dengan menyesuaikan kondisi validasi, pesan kesalahan, serta proses penyimpanan data. Setelah perbaikan, pengujian dilakukan kembali untuk memastikan sistem berjalan sesuai ketentuan.
-
----
-
-## C. Kompromi Implementasi Sementara
-
-Pada implementasi TP14 ini, penggunaan ActionListener masih dilakukan secara sederhana untuk menangani kejadian ketika tombol Simpan ditekan.
-
-Selain itu, CharacterFormPanel masih memanggil CharacterManager secara langsung untuk menambahkan karakter dan memeriksa nama duplikat.
-
-Pendekatan ini dipilih agar proses validasi dan penyimpanan dapat berjalan dengan lebih mudah dipahami pada tahap pembelajaran.
-
-Pada pengembangan selanjutnya, mekanisme event handling dan pemisahan tanggung jawab antarlapisan dapat disempurnakan agar struktur program menjadi lebih terorganisasi.
-
----
-
-## D. Dokumentasi Analisis Konseptual
-
-Dokumen analisis konseptual TP14 dapat diakses melalui tautan berikut:
-
-https://docs.google.com/document/d/1Uncqy0ASuNEMdYQaPi0aY7mME3KVMKmz/edit?usp=drivesdk&ouid=105161267272499409481&rtpof=true&sd=true
-
----
-
-## Kesimpulan
-
-Berdasarkan praktikum TP14, validasi form karakter membantu memastikan data yang dimasukkan pengguna sesuai dengan ketentuan aplikasi.
-
-Validasi dilakukan terhadap nama kosong, panjang nama, karakter yang diperbolehkan, nama duplikat, dan level karakter. Penggunaan trim() membantu menghilangkan spasi yang tidak diperlukan, sedangkan isNameTaken() digunakan untuk memeriksa apakah nama karakter sudah terdaftar.
-
-Dengan penerapan validasi tersebut, proses penambahan karakter menjadi lebih terkontrol dan mengurangi kemungkinan masuknya data yang tidak sesuai.
-
+```text
+feat: add TP19 FXML controls and event bindings
+feat: implement name counter and form listener
+feat: add character card hover and selection events
+feat: implement role filter through model
+feat: add double click and delete character actions
+docs: add TP19 tests screenshots and event analysis
+```

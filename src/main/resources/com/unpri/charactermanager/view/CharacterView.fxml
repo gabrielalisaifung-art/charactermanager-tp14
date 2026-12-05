@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.unpri.charactermanager.controller.CharacterController"
+      spacing="15"
+      alignment="TOP_CENTER"
+      prefWidth="750"
+      prefHeight="650"
+      style="-fx-background-color: #F5F7FA; -fx-padding: 25;">
+
+    <Label text="CHARACTER MANAGER v0.8"
+           style="-fx-font-size: 25px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #233755;"/>
+
+    <Label fx:id="countLabel"
+           text="0 dari 20 karakter"
+           style="-fx-font-size: 14px;"/>
+
+    <Separator/>
+
+    <Label text="Tambah Karakter"
+           style="-fx-font-size: 18px;
+                  -fx-font-weight: bold;"/>
+
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Nama Karakter"
+               GridPane.rowIndex="0"
+               GridPane.columnIndex="0"/>
+
+        <VBox spacing="4"
+              GridPane.rowIndex="0"
+              GridPane.columnIndex="1">
+
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama karakter"
+                       maxWidth="Infinity"
+                       onKeyPressed="#handleNameKey"/>
+
+            <Label fx:id="nameCounter"
+                   text="0/20"
+                   style="-fx-text-fill: #777777;"/>
+        </VBox>
+
+        <Label text="Role"
+               GridPane.rowIndex="1"
+               GridPane.columnIndex="0"/>
+
+        <ComboBox fx:id="typeCombo"
+                  promptText="Pilih Role"
+                  maxWidth="Infinity"
+                  GridPane.rowIndex="1"
+                  GridPane.columnIndex="1"/>
+
+        <Label text="Level"
+               GridPane.rowIndex="2"
+               GridPane.columnIndex="0"/>
+
+        <Spinner fx:id="levelSpinner"
+                 editable="true"
+                 GridPane.rowIndex="2"
+                 GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="saveButton"
+                text="Simpan Karakter"
+                onAction="#handleSave"
+                style="-fx-background-color: #233755;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;"/>
+
+        <Button fx:id="deleteButton"
+                text="Hapus Karakter"
+                onAction="#handleDelete"
+                disable="true"
+                style="-fx-background-color: #C0392B;
+                       -fx-text-fill: white;"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filter Role:"
+               style="-fx-font-weight: bold;"/>
+
+        <ComboBox fx:id="filterCombo"
+                  promptText="Semua Role"
+                  onAction="#handleFilter"
+                  prefWidth="180"/>
+    </HBox>
+
+    <Label text="Daftar Karakter"
+           style="-fx-font-size: 18px;
+                  -fx-font-weight: bold;"/>
+
+    <ScrollPane fitToWidth="true"
+                VBox.vgrow="ALWAYS"
+                prefHeight="250">
+
+        <VBox fx:id="cardsBox"
+              spacing="10"
+              fillWidth="true"
+              style="-fx-padding: 10;"/>
+    </ScrollPane>
+
+    <Label fx:id="messageLabel"
+           text="Silakan masukkan karakter."
+           wrapText="true"
+           style="-fx-text-fill: #233755;"/>
+
+    <Label fx:id="statusLabel"
+           text="Status: Siap"
+           style="-fx-text-fill: #777777;"/>
+
+</VBox>
